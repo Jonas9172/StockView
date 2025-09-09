@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>股票实时监控 - {{ symbol or 'AAPL' }}</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/date-fns@2.29.3/index.min.js"></script>
 </head>
 <body>
@@ -26,6 +26,7 @@
                     <div class="chart-controls">
                         <button class="control-btn active" data-chart="price">股价</button>
                         <button class="control-btn" data-chart="volume">成交量</button>
+                        <button class="control-btn" id="todayBtn" data-range="today">当天</button>
                     </div>
                 </div>
                 <canvas id="priceChart"></canvas>
@@ -57,6 +58,65 @@
                         <div class="signal-list" id="deathCrossList">
                             <p class="no-signal">暂无死叉信号</p>
                         </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="trading-container">
+                <div class="trading-header">
+                    <h2>自动交易系统</h2>
+                    <button class="reset-btn" id="resetTradingBtn">重置交易</button>
+                </div>
+                <div class="trading-grid">
+                    <div class="trading-card portfolio">
+                        <h3>投资组合</h3>
+                        <div class="portfolio-stats">
+                            <div class="stat-item">
+                                <span class="stat-label">现金余额:</span>
+                                <span class="stat-value" id="cashBalance">$1,000.00</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">当前持股:</span>
+                                <span class="stat-value" id="currentShares">0 股</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">持仓价值:</span>
+                                <span class="stat-value" id="currentValue">$0.00</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">总资产:</span>
+                                <span class="stat-value" id="totalAssets">$1,000.00</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="trading-card performance">
+                        <h3>交易表现</h3>
+                        <div class="performance-stats">
+                            <div class="stat-item">
+                                <span class="stat-label">总盈亏:</span>
+                                <span class="stat-value" id="totalPnl">$0.00</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">总收益率:</span>
+                                <span class="stat-value" id="totalReturn">0.00%</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">交易次数:</span>
+                                <span class="stat-value" id="tradeCount">0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">初始资金:</span>
+                                <span class="stat-value" id="initialCapital">$10,000.00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="trading-history">
+                    <h3>交易历史</h3>
+                    <div class="history-list" id="tradeHistoryList">
+                        <p class="no-trades">暂无交易记录</p>
                     </div>
                 </div>
             </div>
