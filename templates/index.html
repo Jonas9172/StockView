@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>股票实时监控 - {{ symbol or 'AAPL' }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/date-fns@2.29.3/index.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>股票实时监控系统</h1>
+            <div class="stock-info">
+                <span class="symbol" id="stockSymbol">AAPL</span>
+                <span class="last-update" id="lastUpdate">最后更新: --</span>
+                <button class="update-btn" id="updateBtn">手动更新</button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h2>股价走势图 (最近5天)</h2>
+                    <div class="chart-controls">
+                        <button class="control-btn active" data-chart="price">股价</button>
+                        <button class="control-btn" data-chart="volume">成交量</button>
+                    </div>
+                </div>
+                <canvas id="priceChart"></canvas>
+            </div>
+
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h2>MACD指标</h2>
+                    <div class="macd-info">
+                        <span class="macd-value">MACD: <span id="currentMacd">--</span></span>
+                        <span class="signal-value">Signal: <span id="currentSignal">--</span></span>
+                        <span class="hist-value">Hist: <span id="currentHist">--</span></span>
+                    </div>
+                </div>
+                <canvas id="macdChart"></canvas>
+            </div>
+
+            <div class="signals-container">
+                <h2>交易信号</h2>
+                <div class="signals-grid">
+                    <div class="signal-card golden-cross">
+                        <h3>金叉信号</h3>
+                        <div class="signal-list" id="goldenCrossList">
+                            <p class="no-signal">暂无金叉信号</p>
+                        </div>
+                    </div>
+                    <div class="signal-card death-cross">
+                        <h3>死叉信号</h3>
+                        <div class="signal-list" id="deathCrossList">
+                            <p class="no-signal">暂无死叉信号</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>数据来源: Interactive Brokers | 更新频率: 每分钟</p>
+            <p>注意: 本系统仅用于学习和研究目的，不构成投资建议</p>
+        </footer>
+    </div>
+
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+        <p>正在加载数据...</p>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
